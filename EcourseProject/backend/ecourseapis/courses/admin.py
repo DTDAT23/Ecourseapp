@@ -1,4 +1,7 @@
 from django.contrib import admin
+from django.db.models import Count
+from django.template.response import TemplateResponse
+from django.urls import path
 from django.utils.safestring import mark_safe
 from django import forms
 from courses.models import Course, Category, Lesson, Tag
@@ -48,9 +51,24 @@ class LessonAdmin(admin.ModelAdmin):
 class TagAdmin(admin.ModelAdmin):
     inlines = [LessonTagInlineAdmin]
 
-# admin.site = CourseAppAdminSite(name="myadmin")
+class MyAdminSite(admin.AdminSite):
+    site_header = "eCourseApp"
 
-admin.site.register(Course, CourseAdmin)
-admin.site.register(Lesson, LessonAdmin)
-admin.site.register(Category)
-admin.site.register(Tag, TagAdmin)
+    def get_urls(self):
+        return [
+            path('stats/', self.stats_view)
+        ] + super().get_urls()
+
+    def stats_view(self, request):
+        stats = Category.objects.annotate(count=Count('course__id')).values('id', 'name', 'count')
+
+        return TemplateResponse(request, 'admin/stats.html', {
+            'stats': stats
+        })
+
+admin_site = MyAdminSite()
+
+admin_site.register(Course, CourseAdmin)
+admin_site.register(Lesson, LessonAdmin)
+admin_site.register(Category)
+admin_site.register(Tag, TagAdmin)
