@@ -28,7 +28,7 @@ class Course(BaseModel):
     subject = models.CharField(max_length=255)
     description = models.TextField(null=True)
     image = models.ImageField(upload_to='courses/%Y/%m/', null=True, blank=True)
-    category = models.ForeignKey(Category, on_delete=models.PROTECT)
+    category = models.ForeignKey(Category, on_delete=models.PROTECT, null=True)
 
     def __str__(self):
         return self.subject
