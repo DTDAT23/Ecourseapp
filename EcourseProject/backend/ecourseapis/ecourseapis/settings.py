@@ -46,6 +46,13 @@ INSTALLED_APPS = [
     'drf_yasg',
 ]
 
+import cloudinary.api
+cloudinary.config(
+  	cloud_name = "dxxwcby8l",
+  	api_key = "792844686918347",
+  	api_secret = "T8ys_Z9zaKSqmKWa4K1RY6DXUJg"
+)
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

@@ -24,3 +24,19 @@ class CourseViewSet(viewsets.ViewSet, generics.ListAPIView):
             query = query.filter(category_id==category_id)
 
         return query
+
+    @action(methods=['get'], url_path='lessons', detail=True)
+    def get_lessons(self, request, pk):
+        lessons = self.get_object().lesson_set.filter(active=True)
+
+        return Response(serializers.LessonSerializer(lessons, many=True).data)
+
+class LessonViewSet(viewsets.ViewSet, generics.RetrieveAPIView):
+    queryset = Lesson.objects.prefetch_related('tags').filter(active=True)
+    serializer_class = serializers.LessonDetailsSerializer
+
+    @action(methods=['get'], url_path='comments', detail=True)
+    def get_comments(self, request, pk):
+        comments = self.get_object().comment_set.select_related('user').filter(active=True)
+
+        return Response(serializers.CommentSerializer(comments, many=True).data)
