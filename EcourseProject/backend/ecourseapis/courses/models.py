@@ -1,11 +1,12 @@
 from ckeditor.fields import RichTextField
+from cloudinary.models import CloudinaryField
 from django.conf.global_settings import AUTH_USER_MODEL
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
 class User(AbstractUser):
-    pass
+    avatar = CloudinaryField(null=True)
 
 
 class BaseModel(models.Model):
@@ -27,7 +28,7 @@ class Category(BaseModel):
 class Course(BaseModel):
     subject = models.CharField(max_length=255)
     description = models.TextField(null=True)
-    image = models.ImageField(upload_to='courses/%Y/%m/', null=True, blank=True)
+    image = CloudinaryField(null=True)#models.ImageField(upload_to='courses/%Y/%m')
     category = models.ForeignKey(Category, on_delete=models.PROTECT, null=True)
 
     def __str__(self):
@@ -40,7 +41,7 @@ class Lesson(BaseModel):
 
     subject = models.CharField(max_length=255)
     content = RichTextField()
-    image = models.ImageField(upload_to='lessons/%Y/%m/', null=True, blank=True)
+    image = CloudinaryField(null=True)
     course = models.ForeignKey(Course, on_delete=models.CASCADE,
                                related_name='lessons',
                                related_query_name='my_lesson')

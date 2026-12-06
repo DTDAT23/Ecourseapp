@@ -44,13 +44,14 @@ INSTALLED_APPS = [
     'ckeditor_uploader',
     'rest_framework',
     'drf_yasg',
+    'oauth2_provider',
 ]
 
 import cloudinary.api
 cloudinary.config(
-  	cloud_name = "dxxwcby8l",
-  	api_key = "792844686918347",
-  	api_secret = "T8ys_Z9zaKSqmKWa4K1RY6DXUJg"
+  	cloud_name = "wfu9bdm7",
+  	api_key = "666338814826466",
+  	api_secret = "rZZPLu8mBgOqxETqz34DOp_dXMI"
 )
 
 MIDDLEWARE = [
@@ -85,7 +86,10 @@ WSGI_APPLICATION = 'ecourseapis.wsgi.application'
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS':
         'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 1
+    'PAGE_SIZE': 4,
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+    'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
+    )
 }
 
 # Database
@@ -147,3 +151,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+    #client_id: 16eBOwqipRQozo734fX7EuroMyuAdJ93IDwP5xfJ
+#client_secret: nhtSmEirgMDs3PnbXGhOLB38XPH7dGlzgSLW1SXko03pGQFRyHeWPmajzH6Y7SsfVIveIxpr56VdaBnMK0PUngDzc42ruERJOdrwRtuOjRh4ib3j3F8hDMtfHqhiEjjj
