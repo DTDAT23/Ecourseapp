@@ -1,4 +1,7 @@
+from urllib import request
+
 from cloudinary.provisioning import users
+from django.contrib.auth.base_user import AbstractBaseUser
 
 from courses.models import Category, Course, Lesson, Tag, Comment, User
 from rest_framework import serializers
@@ -41,6 +44,10 @@ class LessonDetailsSerializer(LessonSerializer):
         data = super().to_representation(instance)
         data['tags'] = TagSerializer(instance.tags, many=True).data
 
+        request = self.context.get('request')
+        if request and request.user and request.user.is_authenticated:
+            data['like'] = instance.like_set.filter(active=True).exists()
+
         return data
 
 
@@ -55,7 +62,7 @@ class SimpleUserSerializer(serializers.ModelSerializer):
             data['avatar'] = instance.avatar.url
         return data
 
-class UserSerializer(serializers.ModelSerializer):
+class UserSerializer(SimpleUserSerializer):
     class Meta:
         model = SimpleUserSerializer.Meta.model
         fields = SimpleUserSerializer.Meta.fields + ['id','username', 'password']
@@ -75,7 +82,7 @@ class UserSerializer(serializers.ModelSerializer):
 class CommentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Comment
-        fields = ['id', 'content', 'created_date', 'user']
+        fields = ['id', 'content', 'created_date', 'user', 'lesson']
         extra_kwargs = {
             'lesson': {
                 'write_only': True

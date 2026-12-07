@@ -151,6 +151,10 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-
-    #client_id: 16eBOwqipRQozo734fX7EuroMyuAdJ93IDwP5xfJ
+#May tren truong
+#client_id: 16eBOwqipRQozo734fX7EuroMyuAdJ93IDwP5xfJ
 #client_secret: nhtSmEirgMDs3PnbXGhOLB38XPH7dGlzgSLW1SXko03pGQFRyHeWPmajzH6Y7SsfVIveIxpr56VdaBnMK0PUngDzc42ruERJOdrwRtuOjRh4ib3j3F8hDMtfHqhiEjjj
+
+#May o nha
+#fUkLifnZLeACISz4Fq4atRSaDuwPoiiJh0k1Pe2w
+#HmxQWIeUdMJHtB41KHXHSQvtURJtG2py2CV75Ci05xvUpjqJGdhPAFqZnXiWlv1NMrJ4GsJPEdzrn8Vfi8oxrV17MJR18tSTbr3M2NPR061OQLcQ1yfuNKp7MfgyBlw9

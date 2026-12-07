@@ -1,5 +1,7 @@
 echo "=== cài đặt thư viện từ requirements.txt ==="
 pip install -r requirements.txt
+#Nếu window báo lỗi trong lúc cài thư viện
+#python -m pip install -r requirements.txt
 
 echo "=== Thực thi migrate cơ sở dữ liệu ==="
 python manage.py migrate
