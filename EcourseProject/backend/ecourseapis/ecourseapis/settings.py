@@ -28,7 +28,7 @@ SECRET_KEY = 'django-insecure-&wyno1ng5#bax)9-0-%e4$jkqs8*!r^vepyr*no05ybvu$@78r
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['169.254.216.128']
 
 # Application definition
 
@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_yasg',
     'oauth2_provider',
+    'corsheaders'
 ]
 
 import cloudinary.api
@@ -55,6 +56,7 @@ cloudinary.config(
 )
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -92,6 +94,7 @@ REST_FRAMEWORK = {
     )
 }
 
+OAUTH2_PROVIDER = { 'OAUTH2_BACKEND_CLASS': 'oauth2_provider.oauth2_backends.JSONOAuthLibCore' }
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
