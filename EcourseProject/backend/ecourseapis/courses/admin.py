@@ -28,7 +28,7 @@ class LessonForm(forms.ModelForm):
 
 
 class LessonTagInlineAdmin(admin.TabularInline):
-    model = Lesson.tag.through
+    model = Lesson.tags.through
     extra = 3
 
 
