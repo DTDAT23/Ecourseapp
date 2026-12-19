@@ -45,7 +45,7 @@ class Lesson(BaseModel):
     course = models.ForeignKey(Course, on_delete=models.CASCADE,
                                related_name='lessons',
                                related_query_name='my_lesson')
-    tag = models.ManyToManyField('Tag', blank=True, related_name='lessons')
+    tags = models.ManyToManyField('Tag', blank=True, related_name='lessons')
     def __str__(self):
         return self.subject
 
