@@ -1,12 +1,12 @@
 import axios from "axios";
 
-const BASE_URL='https://cs2401ecourseapp.onrender.com/';
+const BASE_URL='https://ecourseapp.onrender.com';
 
 export const endpoint={
-    'categories':'/categories/',
-    'course':'/course/'
+    'categories': '/categories/',
+    'courses': '/courses/'
 }
 
 export default axios.create({
-    baseURL:BASE_URL
+    baseURL: BASE_URL
 })
