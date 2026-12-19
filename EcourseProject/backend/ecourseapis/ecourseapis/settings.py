@@ -28,7 +28,24 @@ SECRET_KEY = 'django-insecure-&wyno1ng5#bax)9-0-%e4$jkqs8*!r^vepyr*no05ybvu$@78r
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['169.254.216.128']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    'RENDER_EXTERNAL_HOSTNAME'
+)
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://ecourseapis.onrender.com',
+]
+
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
 
 # Application definition
 
@@ -55,9 +72,14 @@ cloudinary.config(
   	api_secret = "rZZPLu8mBgOqxETqz34DOp_dXMI"
 )
 
+STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -97,14 +119,15 @@ REST_FRAMEWORK = {
 OAUTH2_PROVIDER = { 'OAUTH2_BACKEND_CLASS': 'oauth2_provider.oauth2_backends.JSONOAuthLibCore' }
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
+#mysql://u_kudf9srtzd:df9miKxXfgnA5OQWGDXZIWEZk3bFoSuX@coursedb-pm23t3.db.enzonic.com:3306/main?ssl-mode=REQUIRED
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'coursedb',
-        'USER': 'root',
-        'PASSWORD': 'root',
-        'HOST': ''  # mặc định localhost
+        'NAME': 'main',
+        'USER': 'u_kudf9srtzd',
+        'PASSWORD': 'df9miKxXfgnA5OQWGDXZIWEZk3bFoSuX',
+        'HOST': 'coursedb-pm23t3.db.enzonic.com',
+        'PORT': 3306,
     }
 }
 
